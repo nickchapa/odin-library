@@ -129,3 +129,29 @@ for(book of tolkienBooks){
     renderBook(book);
     console.log(library);
 }
+
+// custom validation when user tries to submit empty form field
+
+// for each form field:
+// add event listener type input
+// check if input.validity.valid false
+// add custom error message
+
+// create error spans for each input field
+// class error
+
+newBookTitle.addEventListener('input', (e) => {
+    console.log('inputing new book title');
+})
+
+newBookAuthor.addEventListener('input', (e) => {
+    console.log('inputing new book author');
+})
+
+newBookPages.addEventListener('input', (e) => {
+    console.log('inputing new book pages');
+})
+
+newBookStatus.addEventListener('input', (e) => {
+    console.log('inputing new book status');
+})
