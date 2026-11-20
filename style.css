@@ -23,3 +23,7 @@
 .remove-btn {
     border: 1px solid pink;
 }
+
+.error.active {
+    color: red;
+}
