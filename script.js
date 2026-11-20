@@ -7,6 +7,11 @@ const newBookAuthor = document.querySelector("#new-book-author");
 const newBookPages = document.querySelector("#new-book-pages");
 const newBookStatus = document.querySelector("#new-book-status");
 
+const titleErrorSpan = document.querySelector('.error.title');
+const authorErrorSpan = document.querySelector('.error.author');
+const pagesErrorSpan = document.querySelector('.error.pages');
+const statusErrorSpan = document.querySelector('.error.status');
+
 const formDialog = document.querySelector("#form-dialog");
 
 function resetFormDialog(){
@@ -142,16 +147,39 @@ for(book of tolkienBooks){
 
 newBookTitle.addEventListener('input', (e) => {
     console.log('inputing new book title');
+    if(newBookTitle.validity.valueMissing){
+        console.log('valueMissing');
+        titleErrorSpan.textContent = 'required'
+        titleErrorSpan.className = 'error title active'
+    }
+    else {
+        titleErrorSpan.textContent = '';
+        titleErrorSpan.className = 'error title';
+    }
 })
 
 newBookAuthor.addEventListener('input', (e) => {
     console.log('inputing new book author');
+    if(newBookAuthor.validity.valueMissing){
+        console.log('valueMissing');
+        authorErrorSpan.textContent = 'required'
+        authorErrorSpan.className = 'error author active'
+    }
+    else {
+        authorErrorSpan.textContent = '';
+        authorErrorSpan.className = 'error author';
+    }
 })
 
 newBookPages.addEventListener('input', (e) => {
     console.log('inputing new book pages');
-})
-
-newBookStatus.addEventListener('input', (e) => {
-    console.log('inputing new book status');
+    if(newBookPages.validity.valueMissing){
+        console.log('valueMissing');
+        pagesErrorSpan.textContent = 'required'
+        pagesErrorSpan.className = 'error pages active'
+    }
+    else {
+        pagesErrorSpan.textContent = '';
+        pagesErrorSpan.className = 'error pages';
+    }
 })
